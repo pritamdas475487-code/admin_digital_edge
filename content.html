@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+   
+   *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: url(img/img.jpg) center/cover no-repeat;
+    min-height: 100vh;
+}
+
+nav{
+    background: rgba(0, 0, 0, 0.5);
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+.logo{
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* pushes menu to right */
+}
+
+nav ul li{
+    margin-left: 20px;
+}
+
+nav ul li a{
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    display: block;
+}
+
+nav ul li a:hover{
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+footer{
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+}
+ 
+</style>
+<script>
+    function setActive(element){
+        let links = document.querySelectorAll('nav ul li a');
+        links.forEach(link => link.classList.remove('active'));
+        element.classList.add('active');
+    }
+    
+</script>
+<body>
+    <nav >
+        <div class="logo">MON</div>
+
+        <ul>
+
+            <li><a href="index4.html" class="active" >Home</a></li>
+            <li><a href="about.html"onclick="setActive(this)">About</a></li>
+            <li><a href="content.html"onclick="setActive(this)">Content</a></li>
+            <li><a href="fedback.html"onclick="setActive(this)">Fedback</a></li>
+            <li><a href="#"onclick="setActive(this)">Register</a></li>
+            <li><a href="#" onclick="setActive(this)">Login</a></li>
+            
+
+            
+
+
+        </ul>
+    </nav>
+    <footer>
+    <p>© 2025 MON Website | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+</head>
+<body>
+    <form action="database.php" method="post">
+
+    <div class="container">
+        <h1>Sign Up</h1>
+<div class="form-group">
+    <label class="form-label">Name</label>
+    <input type="text" name="name" class="form-control" id="name" onkeyup="namevalid()">
+    <section id="errorname" class="text-danger"></section>
+</div>
+
+
+<div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Age</label>
+    <input type="number" name="age" class="form-control" id="age" aria-describedby="emailHelp" onkeyup="agevalid()">
+      <section id="errorage" class="text-danger"></section>
+  </div>
+
+  <div class="mb-3">
+    
+  <label for="exampleInputEmail1" class="form-label"> Gender:</label>
+<input type="radio" name="gender" value="Male" id="gender" onkeyup="gendervalid()">Male
+    <input type="radio" name="gender" value="Femal" id="gender" onkeyup="gendervalid()">Femal
+<section id="errorgender" class="text-danger"></section>
+  </div>
+
+<div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">PhNumber:</label>
+    <input type="text"name="phone" class="form-control" id="phno" aria-describedby="emailHelp"placeholder="+91XXXXXXXXXX" onkeyup="phnovalid()">
+<section id="errorphno" class="text-danger"></section>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Address</label>
+    <input type="text" name="address" col="3"row=2 class="form-control" id="address" aria-describedby="emailHelp" onkeyup="addressvalid()">
+  <section id="erroraddress" class="text-danger"></section>   
+  </div>
+
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email</label>
+     <input type="email" name="email" class="form-control" id="email" aria-describedby="emailHelp" onkeyup="emailvalid()">
+     <section id="erroremail" class="text-danger"></section>
+     <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" name="pass" class="form-control" id="pass" onkeyup="passvalid()">
+    <section id="errorpass" class="text-danger"></section>
+  </div>
+
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+<!-- added vestion -->
+
+<div class="form-group">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input type="text"  name="name" class="form-control" id="name" aria-describedby="emailHelp"  onkeyup="namevalid()">
+      <section id="errorname" class="text-danger"></section>
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1" class="form-label">Cuntry:</label>
+
+      <select name="degree" class="form-control" id="degree">
+                    <option value="">Select</option>
+                    <option value="B.SC">INDIA</option>
+                    <option value="BCA">CHINA</option>
+                    <option value="B.TECH">RUSSIA</option>
+                    <option value="B.TECH">JAPAN</option>
+                    
+                </select>
+    
+    <section id="errorname" class="text-danger"></section>
+  </div>
+
+
+
+
+  <button type="submit" name="btn" id="btn" class="btn btn-primary">Submit</button>
+</form>
+</div>
+</div>
+<script>
+function namevalid()
+        {
+            var name = document.getElementById("name").value
+            console.log(name)
+            if(name=="" || name==null)
+            {
+                document.getElementById("errorname").innerText="Please enter a valid name."
+                document.getElementById('name').classList.add('is-invalid');
+                document.getElementById('btn').disabled= true
+        
+            }
+            else
+            {
+                nameRegex= /^[A-Za-z ]{3,30}$/
+                if(nameRegex.test(name))
+                {
+                    document.getElementById("errorname").innerHTML=""
+                    document.getElementById('name').classList.remove('is-invalid');
+                    document.getElementById('btn').disabled= false
+                
+                }
+                else
+                {
+                    document.getElementById("errorname").innerText="Name can't accept any Numbers, Min 3 Chars to Max 30 Chars Long..."
+                    document.getElementById('name').classList.add('is-invalid');
+                    document.getElementById('btn').disabled= true
+                
+                }
+            }checkFormValidity()
+        }
+        function agevalid()
+        {
+            var age = parseInt(document.getElementById("age").value)
+            console.log(age)
+            if(age=="" || age==null)
+            {
+                document.getElementById("errorage").innerText="Please enter your age."
+                document.getElementById('age').classList.add('is-invalid');
+                document.getElementById('btn').disabled= true
+        
+            }
+            else
+            {
+                if(age>=18 && age<=40)
+                {
+                    document.getElementById("errorage").innerHTML=""
+                    document.getElementById('age').classList.remove('is-invalid');
+                    document.getElementById('btn').disabled= false
+                    
+                }
+                else
+                {
+                    document.getElementById("errorage").innerHTML="Age must be between 18-40 years..."
+                    document.getElementById('age').classList.add('is-invalid');
+                    document.getElementById('btn').disabled= true
+                
+                }
+            }checkFormValidity()
+        }
+function phnovalid() {
+    var phno = document.getElementById("phno").value.trim();
+    console.log(phno);
+
+    if (phno === "") {
+        document.getElementById("errorphno").innerText = "Enter your valid number.";
+        document.getElementById('phno').classList.add('is-invalid');
+        document.getElementById('btn').disabled = true;
+    } else {
+        const phRegex = /^\+91\s?[6-9]\d{9}$/; // must start with +91 then 10 digits
+        if (phRegex.test(phno)) {
+            document.getElementById("errorphno").innerHTML = "";
+            document.getElementById('phno').classList.remove('is-invalid');
+            document.getElementById('btn').disabled = false;
+        } else {
+            document.getElementById("errorphno").innerText = "Number must be in +91XXXXXXXXXX format.";
+            document.getElementById('phno').classList.add('is-invalid');
+            document.getElementById('btn').disabled = true;
+        }
+    }
+
+    checkFormValidity();
+}
+
+
+function emailvalid(){
+ var email= document.getElementById("email").value
+            console.log(email)
+            if(email=="" || email==null)
+            {
+                document.getElementById("erroremail").innerText="Please enter a valid email."
+                document.getElementById('email').classList.add('is-invalid');
+                document.getElementById('btn').disabled= true
+                return false
+            }
+            else
+            {
+                emailRegex= /^[a-z0-9.]+@[a-z.]+\.[a-z]{2,3}$/
+                if(emailRegex.test(email))
+                {
+                    document.getElementById("erroremail").innerHTML=""
+                    document.getElementById('email').classList.remove('is-invalid');
+                    document.getElementById('btn').disabled= false
+                
+                }
+                else
+                {
+                    document.getElementById("erroremail").innerText="Name can't accept any block letter,"
+                    document.getElementById('email').classList.add('is-invalid');
+                    document.getElementById('btn').disabled= true
+                
+                }
+            }checkFormValidity()
+}
+function addressvalid(){
+
+var address= document.getElementById("address").value
+            console.log(address)
+            if(address=="" || address==null)
+            {
+                document.getElementById("erroraddress").
+                innerText="Please enter a valid address."
+                document.getElementById('add').classList.add('is-invalid');
+                document.getElementById('btn').disabled= true
+                
+            }
+            else
+            {
+                addressRegex= /^[A-Za-z0-9,-/ ]{3,60}$/
+                if(addressRegex.test(address))
+                {
+                    document.getElementById("erroraddress").innerHTML=""
+                    document.getElementById('add').classList.remove('is-invalid');
+                    document.getElementById('btn').disabled= false
+                    
+                }
+                else
+                {
+                    document.getElementById("erroraddress").innerText="address cannot have any special charecter,"
+                    document.getElementById('add').classList.add('is-invalid');
+                    document.getElementById('btn').disabled= true
+                
+                }
+            }checkFormValidity()
+
+            }
+
+
+
+ function passvalid(){
+ var pass=document.getElementById('pass').value
+ console.log(pass)
+ if(pass==""||pass==null){
+ document.getElementById("errorpass").innerText="Please enter a valid password."
+ document.getElementById('pass').classList.add('is-invalid');
+ document.getElementById('btn').disabled= true
+ }
+ else{
+
+     passRegex= /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/;
+
+     if(passRegex.test(pass))
+     {   document.getElementById("errorpass").innerHTML=""
+         document.getElementById('pass').classList.remove('is-invalid');
+         document.getElementById('btn').disabled= false
+    
+     }
+     else
+     {
+         document.getElementById("errorpass").innerHTML="password cannot have any special charecter,"
+         document.getElementById('pass').classList.add('is-invalid');
+         document.getElementById('btn').disabled= true
+        
+     }
+             }checkFormValidity()
+ }
+
+
+
+
+</script>
+</body>
+</html>

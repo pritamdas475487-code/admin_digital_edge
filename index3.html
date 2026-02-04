@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar with Login & Register</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* BACKGROUND IMAGE */
+        .hero{
+            height:100vh;
+            background:url('https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg')
+                       center/cover no-repeat;
+        }
+
+        /* NAVBAR */
+        nav{
+            background:rgba(0, 0, 0, 0.5);
+            padding:14px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            width:100%;
+            top:0;
+        }
+
+        .logo{
+            color:white;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            align-items:center;
+            margin:0;
+            padding:0;
+        }
+
+        nav ul li{
+            margin-left:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            padding:6px 12px;
+            display:block;
+        }
+
+        nav ul li a:hover{
+            background:rgba(255,255,255,0.2);
+            border-radius:4px;
+        }
+
+        .active{
+            background:#0d6efd;
+            border-radius:4px;
+        }
+
+        .auth a{
+            border:1px solid white;
+            border-radius:4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">MyWebsite</div>
+
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#" onclick="setActive(this)">About</a></li>
+            <li><a href="#" onclick="setActive(this)">Services</a></li>
+            <li><a href="#" onclick="setActive(this)">Contact</a></li>
+
+            <li class="auth"><a href="login.html">Login</a></li>
+            <li class="auth"><a href="register.html">Register</a></li>
+        </ul>
+    </nav>
+
+</div>
+
+<script>
+    function setActive(element){
+        let links = document.querySelectorAll('nav ul li a');
+        links.forEach(link => link.classList.remove('active'));
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

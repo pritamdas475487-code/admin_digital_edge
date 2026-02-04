@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f8;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .form-box{
+            background:#fff;
+            padding:30px;
+            width:300px;
+            border-radius:8px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#198754;
+            color:#fff;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#146c43;
+        }
+
+        p{
+            text-align:center;
+            margin-top:10px;
+        }
+    </style>
+  <script>
+    function validateForm(){
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirm_password").value;
+
+        // REGEX patterns
+        let nameRegex = /^[A-Za-z ]+$/;
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d).{6,}$/;
+
+        // Empty check
+        if(name === "" || email === "" || password === "" || confirmPassword === ""){
+            alert("All fields are required");
+            return false;
+        }
+
+        // Name validation
+        if(!nameRegex.test(name)){
+            alert("Name should contain only letters");
+            return false;
+        }
+
+        // Email validation
+        if(!emailRegex.test(email)){
+            alert("Please enter a valid email");
+            return false;
+        }
+
+        // Password strength
+        if(!passwordRegex.test(password)){
+            alert("Password must have 1 uppercase, 1 lowercase, 1 number and min 6 characters");
+            return false;
+        }
+
+        // Match password
+        if(password !== confirmPassword){
+            alert("Passwords do not match");
+            return false;
+        }
+
+        alert("Registration successful!");
+        return true;
+    }
+</script>
+
+
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Register</h2>
+
+    <form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm_password" placeholder="Confirm Password">
+
+    <button type="submit">Register</button>
+</form>
+
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+</body>
